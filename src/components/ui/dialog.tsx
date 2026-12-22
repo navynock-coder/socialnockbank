@@ -13,21 +13,21 @@ export function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content> & { title?: string }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 bg-black/50 z-50 animate-in fade-in" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-navy-900/40 backdrop-blur-sm anim-fade" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white p-6 shadow-xl focus:outline-none',
+          'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-2xl max-h-[90vh] overflow-y-auto anim-pop rounded-2xl bg-white p-5 shadow-float md:p-7 focus:outline-none',
           className
         )}
         {...props}
       >
         {title && (
-          <DialogPrimitive.Title className="text-lg font-semibold text-navy-800 mb-4">
+          <DialogPrimitive.Title className="mb-4 pr-10 text-xl font-semibold tracking-tight text-navy-900">
             {title}
           </DialogPrimitive.Title>
         )}
         {children}
-        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full p-1 hover:bg-gray-100">
+        <DialogPrimitive.Close className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-muted text-navy-800 hover:bg-navy-100" aria-label="ปิด">
           <X className="h-4 w-4" />
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>

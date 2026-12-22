@@ -19,11 +19,11 @@ export function ScoreReport({ report, onBack }: { report: GateReport; onBack?: (
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl bg-gradient-to-br from-navy-800 to-navy-600 p-6 text-white">
-        <p className="text-sm text-gold-300">{report.paper_name}</p>
+      <div className="rounded-2xl lab-surface p-6 md:p-8">
+        <p className="text-sm text-white/85">{report.paper_name}</p>
         <div className="mt-2 flex flex-wrap items-end gap-6">
           <div>
-            <p className="text-5xl font-bold text-gold-400">
+            <p className="font-display text-6xl font-bold tracking-tight text-gold-300">
               {report.score}
               <span className="text-2xl text-white">/{report.total}</span>
             </p>
@@ -53,7 +53,7 @@ export function ScoreReport({ report, onBack }: { report: GateReport; onBack?: (
                   <span className={cn('font-medium', s.pct < 60 ? 'text-red-600' : 'text-green-700')}>{s.correct}/{s.total} ({s.pct}%)</span>
                 </div>
                 <div className="h-2.5 rounded-full bg-gray-100">
-                  <div className="h-2.5 rounded-full" style={{ width: `${s.pct}%`, background: STRAND_COLORS[s.strand as Strand] ?? '#1e3a5f' }} />
+                  <div className="h-2.5 rounded-full" style={{ width: `${s.pct}%`, background: STRAND_COLORS[s.strand as Strand] ?? '#4a64c9' }} />
                 </div>
               </div>
             ))}

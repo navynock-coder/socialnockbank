@@ -1,6 +1,7 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import { GradeBadge } from '@/components/GradeBadge'
 import * as React from 'react'
-import { Printer, FileStack, FileDown, Loader2 } from 'lucide-react'
+import { Printer, FileDown, Loader2 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { NativeSelect } from '@/components/ui/input'
@@ -65,19 +66,13 @@ export default function ExportExamPage() {
 
   return (
     <div className="space-y-4">
-      <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-navy-800 flex items-center gap-2">
-            <FileStack className="h-5 w-5" /> ข้อสอบต้นฉบับ ตามโรงเรียน/ปี <GradeBadge />
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            รวบรวมข้อสอบทุกข้อในคลังของโรงเรียนและปีที่เลือก มาจัดเป็นชุดข้อสอบพร้อมพิมพ์ (เหมือนชุดข้อสอบจริงของปีนั้น)
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title={<>ข้อสอบต้นฉบับ ตามโรงเรียน/ปี <GradeBadge /></>}
+        description="รวบรวมข้อสอบทุกข้อในคลังของโรงเรียนและปีที่เลือก มาจัดเป็นชุดข้อสอบพร้อมพิมพ์ (เหมือนชุดข้อสอบจริงของปีนั้น)"
+      />
 
       <Card className="no-print">
-        <CardContent className="pt-4 flex flex-wrap items-end gap-3">
+        <CardContent className="flex flex-wrap items-end gap-3 pt-5 md:pt-6">
           <div className="space-y-1">
             <label className="text-xs font-medium text-muted-foreground">โรงเรียน</label>
             <NativeSelect value={school} onChange={(e) => setSchool(e.target.value)} className="min-w-[220px]">

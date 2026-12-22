@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import * as React from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { Printer, FileDown, Loader2 } from 'lucide-react'
@@ -85,11 +86,10 @@ export default function PrintViewPage() {
 
   return (
     <div className="space-y-4">
-      <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-navy-800">พิมพ์ชุดข้อสอบ</h1>
-          <p className="text-sm text-muted-foreground">เลือกชุดข้อสอบที่บันทึกไว้ หรือมาจากหน้าออกชุดข้อสอบโดยตรง</p>
-        </div>
+      <PageHeader
+        title="พิมพ์ชุดข้อสอบ"
+        description="เลือกชุดข้อสอบที่บันทึกไว้ หรือมาจากหน้าออกชุดข้อสอบโดยตรง"
+      >
         {!stateResult && (
           <NativeSelect
             className="max-w-xs"
@@ -104,7 +104,7 @@ export default function PrintViewPage() {
             ))}
           </NativeSelect>
         )}
-      </div>
+      </PageHeader>
 
       {loading && <LoadingBlock />}
 

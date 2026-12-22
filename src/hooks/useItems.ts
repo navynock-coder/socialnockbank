@@ -7,7 +7,7 @@ import { useGradeLevel } from '@/contexts/GradeLevelContext'
 // ดึงข้อมูลข้อสอบ "ทั้งหมด" ของผู้ใช้ (ไม่แบ่งหน้า) มาไว้ฝั่ง client
 // เหมาะกับสเกลข้อมูลระดับ ~1,000-5,000 ข้อ ซึ่งเพียงพอสำหรับ dashboard/สถิติ/paper generator
 // หน้าคลังข้อสอบใช้ pagination แยกต่างหากจาก dataset นี้เพื่อความเร็วในการ render
-// ผลลัพธ์ถูกกรองตามระดับชั้นที่เลือกไว้ในเมนูซ้าย (แยกคลังแต่ละระดับชั้นออกจากกัน)
+// ผลลัพธ์ถูกกรองตามระดับชั้นที่เลือกไว้ในแถบเมนูบน (แยกคลังแต่ละระดับชั้นออกจากกัน)
 // ส่ง { allGrades: true } ถ้าต้องการข้อสอบทุกระดับชั้น
 export function useAllItems(options: { allGrades?: boolean } = {}) {
   const { gradeLevel } = useGradeLevel()

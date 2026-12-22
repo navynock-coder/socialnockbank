@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import { GradeBadge } from '@/components/GradeBadge'
 import * as React from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -176,10 +177,10 @@ export default function PaperGeneratorPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-navy-800">ออกชุดข้อสอบ <GradeBadge /></h1>
-        <p className="text-sm text-muted-foreground">ตั้งค่าเงื่อนไขแล้วให้ระบบสุ่มข้อสอบตามสัดส่วนที่กำหนด</p>
-      </div>
+      <PageHeader
+        title={<>ออกชุดข้อสอบ <GradeBadge /></>}
+        description="ตั้งค่าเงื่อนไขแล้วให้ระบบสุ่มข้อสอบตามสัดส่วนที่กำหนด"
+      />
 
       <Card>
         <CardHeader>
@@ -198,8 +199,8 @@ export default function PaperGeneratorPage() {
                   setMode(m.key as GeneratorConfig['mode'])
                   setSchoolCodes([])
                 }}
-                className={`px-4 py-3 rounded-lg border text-sm font-medium text-left transition-colors ${
-                  mode === m.key ? 'bg-navy-600 text-white border-navy-600' : 'border-border hover:bg-navy-50'
+                className={`rounded-xl border px-5 py-4 text-left text-base font-medium transition-colors ${
+                  mode === m.key ? 'border-navy-500 bg-navy-50 font-semibold text-navy-700 ring-1 ring-navy-500' : 'border-border hover:border-navy-300'
                 }`}
               >
                 {m.label}
@@ -220,8 +221,8 @@ export default function PaperGeneratorPage() {
                         if (mode === 'single') setSchoolCodes(active ? [] : [s.code])
                         else setSchoolCodes(active ? schoolCodes.filter((c) => c !== s.code) : [...schoolCodes, s.code])
                       }}
-                      className={`px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
-                        active ? 'bg-orange-500 text-white border-orange-500' : 'border-border hover:bg-orange-50'
+                      className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                        active ? 'border-navy-600 bg-navy-600 text-white' : 'border-border hover:border-navy-300 hover:bg-navy-50'
                       }`}
                     >
                       {s.name_th}
@@ -248,9 +249,9 @@ export default function PaperGeneratorPage() {
           {blueprintMode ? (
             <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
               {STRANDS.map((s) => (
-                <div key={s} className="rounded-lg border border-border p-3 text-center">
+                <div key={s} className="rounded-xl bg-background p-4 text-center">
                   <p className="text-xs text-muted-foreground mb-1">{s}</p>
-                  <p className="text-lg font-bold" style={{ color: STRAND_COLORS[s] }}>
+                  <p className="font-display text-2xl font-bold tabular-nums" style={{ color: STRAND_COLORS[s] }}>
                     {naturalPreview ? naturalPreview[s].toFixed(1) : '-'}%
                   </p>
                 </div>
@@ -363,7 +364,7 @@ export default function PaperGeneratorPage() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center justify-between rounded-lg border border-border px-4 py-2">
+            <div className="flex items-center justify-between gap-4 self-start rounded-xl bg-background px-5 py-4">
               <div>
                 <p className="text-sm font-medium text-navy-800">สลับตัวเลือก A-D</p>
                 <p className="text-xs text-muted-foreground">สุ่มสลับลำดับตัวเลือกและอัปเดตเฉลยให้ถูกต้อง</p>

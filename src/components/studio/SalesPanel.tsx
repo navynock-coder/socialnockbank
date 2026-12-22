@@ -204,7 +204,7 @@ export function SalesPanel({ papers, reloadPapers }: { papers: PaperRow[]; reloa
                 const f = fieldsOf(p)
                 return (
                   <tr key={p.id} className="border-t border-border">
-                    <td className="py-2 pr-2">
+                    <td className="min-w-[9rem] py-2 pr-2">
                       <p className="font-medium text-navy-900">{p.paper_name}</p>
                       <p className="text-xs text-muted-foreground">
                         {p.total_items} ข้อ{p.course_code ? ` · ${p.course_code}` : ''}

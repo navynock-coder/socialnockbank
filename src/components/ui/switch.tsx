@@ -8,12 +8,12 @@ export function Switch({
   return (
     <SwitchPrimitive.Root
       className={cn(
-        'w-11 h-6 rounded-full bg-gray-300 data-[state=checked]:bg-orange-500 relative transition-colors outline-none',
+        'relative h-7 w-12 shrink-0 rounded-full bg-[#d3d7e4] transition-colors data-[state=checked]:bg-navy-500',
         className
       )}
       {...props}
     >
-      <SwitchPrimitive.Thumb className="block w-5 h-5 bg-white rounded-full shadow translate-x-0.5 data-[state=checked]:translate-x-[22px] transition-transform" />
+      <SwitchPrimitive.Thumb className="block w-6 h-6 bg-white rounded-full shadow translate-x-0.5 data-[state=checked]:translate-x-[22px] transition-transform" />
     </SwitchPrimitive.Root>
   )
 }

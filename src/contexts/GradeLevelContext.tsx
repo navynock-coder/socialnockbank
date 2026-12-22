@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { DEFAULT_GRADE_LEVEL, GRADE_LEVELS, type GradeLevel } from '@/lib/vocab'
 
-// ระดับชั้นที่กำลังทำงานอยู่ (เลือกจากเมนูซ้าย) — ทุกหน้าที่ใช้ useAllItems() จะเห็นเฉพาะข้อสอบของระดับนี้
+// ระดับชั้นที่กำลังทำงานอยู่ (เลือกจากแถบเมนูบน) — ทุกหน้าที่ใช้ useAllItems() จะเห็นเฉพาะข้อสอบของระดับนี้
 // จำค่าไว้ใน localStorage ของเบราว์เซอร์ เปิดเว็บครั้งหน้าจะกลับมาที่ระดับเดิม
 
 interface GradeLevelContextValue {

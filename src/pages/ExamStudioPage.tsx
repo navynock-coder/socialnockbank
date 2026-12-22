@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Landmark, Sparkles, Search, ShieldAlert, Download } from 'lucide-react'
+import { Sparkles, Search, ShieldAlert, Download } from 'lucide-react'
 import { GradeBadge } from '@/components/GradeBadge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -44,10 +44,10 @@ function Chip({ active, onClick, children, color }: { active: boolean; onClick: 
     <button
       onClick={onClick}
       className={cn(
-        'rounded-full border px-2.5 py-1 text-xs font-medium transition',
+        'rounded-full border px-3 py-1 text-xs font-medium transition',
         active ? 'border-transparent text-white' : 'border-border bg-white text-navy-700 hover:bg-navy-50'
       )}
-      style={active ? { background: color ?? '#1e3a5f' } : undefined}
+      style={active ? { background: color ?? '#4059bd' } : undefined}
     >
       {children}
     </button>
@@ -220,25 +220,25 @@ export default function ExamStudioPage() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl bg-gradient-to-r from-navy-800 via-navy-600 to-navy-700 p-5 text-white shadow">
+      <div className="lab-surface rounded-2xl px-6 py-7 md:px-10 md:py-9">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="flex items-center gap-2 text-xl font-bold">
-              <Landmark className="text-gold-400" /> ห้องคลังข้อสอบ SOCIALBANK
+            <h1 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+              ห้องคลังข้อสอบ SOCIALBANK
               <GradeBadge />
             </h1>
-            <p className="text-sm text-navy-100">คัดข้อ · จัดชุดราย EP · ต่อยอดโจทย์ · ตั้งขาย/ออกรหัส · ส่งเข้า SOCIALNOCK LAB</p>
+            <p className="mt-2 text-white/90">คัดข้อ · จัดชุดราย EP · ต่อยอดโจทย์ · ตั้งขาย/ออกรหัส · ส่งเข้า SOCIALNOCK LAB</p>
           </div>
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-navy-100">คอร์ส</span>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-white/90">คอร์ส</span>
             <Input
               list="course-codes"
               value={board.course_code}
               onChange={(e) => studio.setCourse(e.target.value.toUpperCase())}
-              className="h-9 w-28 font-bold text-navy-900"
+              className="h-10 w-28 border-transparent font-bold text-navy-900"
             />
             <datalist id="course-codes">{courseOptions.map((c) => <option key={c} value={c} />)}</datalist>
-            <span className="rounded-full bg-gold-400 px-3 py-1 font-semibold text-navy-900">
+            <span className="rounded-full bg-gold-400 px-4 py-2 font-semibold text-navy-900">
               กำลังจัด {active.set_code} · {activeItems.length} ข้อ
             </span>
           </div>
@@ -284,11 +284,11 @@ export default function ExamStudioPage() {
                   <div>
                     <Label className="text-xs">ความยาก {starMin}–{starMax} ★</Label>
                     <div className="flex items-center gap-2">
-                      <NativeSelect className="h-8" value={starMin} onChange={(e) => setStarMin(Math.min(Number(e.target.value), starMax))}>
+                      <NativeSelect className="h-9 md:text-sm" value={starMin} onChange={(e) => setStarMin(Math.min(Number(e.target.value), starMax))}>
                         {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} ★</option>)}
                       </NativeSelect>
                       ถึง
-                      <NativeSelect className="h-8" value={starMax} onChange={(e) => setStarMax(Math.max(Number(e.target.value), starMin))}>
+                      <NativeSelect className="h-9 md:text-sm" value={starMax} onChange={(e) => setStarMax(Math.max(Number(e.target.value), starMin))}>
                         {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} ★</option>)}
                       </NativeSelect>
                     </div>

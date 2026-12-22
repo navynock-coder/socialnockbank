@@ -123,7 +123,7 @@ export function buildTemplateTSV(): string {
   return `${IMPORT_TEMPLATE_COLUMNS.join('\t')}\n`
 }
 
-// defaultGrade = ระดับชั้นที่เลือกอยู่ในเมนูซ้าย ใช้เมื่อไฟล์ไม่มีคอลัมน์ grade_level หรือเว้นว่าง
+// defaultGrade = ระดับชั้นที่เลือกอยู่ในแถบเมนูบน ใช้เมื่อไฟล์ไม่มีคอลัมน์ grade_level หรือเว้นว่าง
 // ถ้าเป็น ป.6 จะไม่ส่งค่าไป ให้ DB ใช้ค่า default 'ป.6' เอง (นำเข้าได้แม้ยังไม่ได้รัน migration)
 // defaultSource = แหล่งที่มาที่กรอกในหน้านำเข้า ใช้กับแถวที่คอลัมน์ source ว่าง
 export function toItemInsertPayload(

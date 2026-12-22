@@ -27,12 +27,6 @@ const icons: Record<ToastVariant, React.ReactNode> = {
   info: <Info className="h-5 w-5 text-navy-600 shrink-0" />,
 }
 
-const borderColors: Record<ToastVariant, string> = {
-  success: 'border-l-green-600',
-  error: 'border-l-red-600',
-  info: 'border-l-navy-600',
-}
-
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = React.useState<ToastItem[]>([])
 
@@ -52,13 +46,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             className={cn(
-              'flex items-center gap-2 bg-white shadow-lg rounded-lg border border-l-4 px-4 py-3 min-w-[280px] max-w-sm text-sm text-navy-800',
-              borderColors[t.variant]
+              'flex items-center gap-2 anim-pop min-w-[280px] max-w-sm rounded-xl bg-white px-4 py-3 text-sm text-navy-900 shadow-float'
             )}
           >
             {icons[t.variant]}
             <span className="flex-1">{t.message}</span>
-            <button onClick={() => setItems((prev) => prev.filter((x) => x.id !== t.id))}>
+            <button aria-label="ปิดข้อความ" onClick={() => setItems((prev) => prev.filter((x) => x.id !== t.id))}>
               <X className="h-4 w-4 text-gray-400" />
             </button>
           </div>

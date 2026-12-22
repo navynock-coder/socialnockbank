@@ -21,13 +21,13 @@ import { useAllItems } from '@/hooks/useItems'
 import { useSchools } from '@/hooks/useSchools'
 import { STRANDS, STRAND_COLORS, YEARS } from '@/lib/vocab'
 import { supabase } from '@/lib/supabase'
-import { Database, GraduationCap as SchoolIcon, CalendarDays, FileText } from 'lucide-react'
 
+// ยิ่งออกมาก ยิ่งครามเข้ม
 function heatColor(pct: number) {
-  if (pct >= 40) return { bg: '#b91c1c', text: '#fff' } // แดงเข้ม
-  if (pct >= 25) return { bg: '#fca5a5', text: '#7f1d1d' } // แดงอ่อน
-  if (pct >= 15) return { bg: '#fde68a', text: '#78350f' } // เหลือง
-  return { bg: '#ffffff', text: '#94a3b8' } // ขาว
+  if (pct >= 40) return { bg: '#2c3e8e', text: '#ffffff' }
+  if (pct >= 25) return { bg: '#7089da', text: '#10163a' }
+  if (pct >= 15) return { bg: '#c3cff2', text: '#1f2a5e' }
+  return { bg: '#f0f3fc', text: '#626a85' }
 }
 
 export default function DashboardPage() {
@@ -100,39 +100,46 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between no-print">
-        <div>
-          <h1 className="text-xl font-bold text-navy-800">แดชบอร์ด <GradeBadge /></h1>
-          <p className="text-sm text-muted-foreground">ภาพรวมคลังข้อสอบสังคมศึกษา</p>
+      <section className="lab-surface no-print rounded-2xl px-6 pb-7 pt-9 md:px-12 md:pb-10 md:pt-14">
+        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl md:leading-[1.15]">
+          คลังข้อสอบสังคมศึกษา
+        </h1>
+        <p className="mt-3 flex flex-wrap items-center gap-2 text-lg text-white/90">
+          ภาพรวมข้อสอบทุกสนามในที่เดียว <GradeBadge />
+        </p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Button variant="orange" size="lg" onClick={() => navigate('/studio')}>เปิดห้องจัดชุด</Button>
+          <Button size="lg" className="bg-white/15 hover:bg-white/25" onClick={() => navigate('/items')}>ดูคลังข้อสอบ</Button>
         </div>
-      </div>
-
-      {/* Summary cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 no-print">
-        <SummaryCard icon={Database} label="จำนวนข้อทั้งหมด" value={items.length.toLocaleString()} color="navy" />
-        <SummaryCard icon={SchoolIcon} label="จำนวนโรงเรียน" value={activeSchools.length.toString()} color="orange" />
-        <SummaryCard icon={CalendarDays} label="จำนวนปี" value={totalYears.toString()} color="navy" />
-        <SummaryCard icon={FileText} label="ชุดที่ออกแล้ว" value={(paperCount ?? 0).toString()} color="orange" />
-      </div>
+        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/25 pt-7 md:mt-14 lg:grid-cols-4">
+          <HeroStat label="ข้อสอบทั้งหมด" value={items.length.toLocaleString()} />
+          <HeroStat label="โรงเรียน" value={activeSchools.length.toString()} />
+          <HeroStat label="ปีที่มีข้อสอบ" value={totalYears.toString()} />
+          <HeroStat label="ชุดที่ออกแล้ว" value={(paperCount ?? 0).toString()} />
+        </dl>
+      </section>
 
       {/* Heatmap */}
       <Card>
         <CardHeader>
-          <CardTitle>Master Heatmap: สาระ × โรงเรียน (% ของข้อในสาระนั้นต่อข้อทั้งหมดของโรงเรียน)</CardTitle>
+          <div>
+            <CardTitle>แต่ละโรงเรียนเน้นสาระไหน</CardTitle>
+            <p className="text-sm text-muted-foreground">Master Heatmap: % ของข้อในสาระนั้นต่อข้อทั้งหมดของโรงเรียน</p>
+          </div>
           <Button variant="outline" size="sm" onClick={handlePrintHeatmap} className="no-print">
             <Printer className="h-4 w-4" /> พิมพ์ Heatmap (A3 แนวนอน)
           </Button>
         </CardHeader>
         <CardContent>
           <div ref={printRef} className="overflow-x-auto">
-            <table className="w-full text-xs border-collapse">
+            <table className="w-full border-separate border-spacing-1 text-sm">
               <thead>
                 <tr>
-                  <th className="sticky left-0 bg-white text-left px-3 py-2 border border-border font-semibold text-navy-800">
+                  <th className="sticky left-0 bg-white py-2 pr-3 text-left text-xs font-medium text-muted-foreground">
                     สาระ \ โรงเรียน
                   </th>
                   {activeSchools.map((s) => (
-                    <th key={s.code} className="px-2 py-2 border border-border text-navy-800 font-medium min-w-[90px]">
+                    <th key={s.code} className="min-w-[90px] px-2 py-2 align-bottom text-xs font-medium text-navy-800">
                       {s.name_th}
                     </th>
                   ))}
@@ -141,7 +148,7 @@ export default function DashboardPage() {
               <tbody>
                 {STRANDS.map((strand) => (
                   <tr key={strand}>
-                    <td className="sticky left-0 bg-white px-3 py-2 border border-border font-medium text-navy-800 whitespace-nowrap">
+                    <td className="sticky left-0 whitespace-nowrap bg-white py-2 pr-3 font-medium text-navy-900">
                       {strand}
                     </td>
                     {activeSchools.map((s) => {
@@ -152,8 +159,8 @@ export default function DashboardPage() {
                       return (
                         <td
                           key={s.code}
-                          className="border border-border text-center cursor-pointer hover:opacity-80 transition-opacity"
-                          style={{ background: bg, color: text }}
+                          className="h-11 cursor-pointer rounded-md text-center font-semibold transition-opacity hover:opacity-80"
+                          style={{ background: bg, color: text, printColorAdjust: 'exact' }}
                           onClick={() => handleGoToBank(s.code, strand)}
                           title={`${count} ข้อ จาก ${total} ข้อ`}
                         >
@@ -166,11 +173,11 @@ export default function DashboardPage() {
               </tbody>
             </table>
           </div>
-          <div className="flex gap-4 mt-3 text-xs text-muted-foreground no-print">
-            <LegendDot color="#b91c1c" label=">= 40%" />
-            <LegendDot color="#fca5a5" label="25-39%" />
-            <LegendDot color="#fde68a" label="15-24%" />
-            <LegendDot color="#ffffff" border label="< 15%" />
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground no-print">
+            <LegendDot color="#2c3e8e" label="40% ขึ้นไป" />
+            <LegendDot color="#7089da" label="25-39%" />
+            <LegendDot color="#c3cff2" label="15-24%" />
+            <LegendDot color="#f0f3fc" border label="ต่ำกว่า 15%" />
           </div>
         </CardContent>
       </Card>
@@ -178,7 +185,7 @@ export default function DashboardPage() {
       <div className="grid lg:grid-cols-2 gap-6 no-print">
         <Card>
           <CardHeader>
-            <CardTitle>Top 15 หัวข้อย่อยที่ออกบ่อยที่สุด</CardTitle>
+            <CardTitle>15 หัวข้อย่อยที่ออกบ่อยที่สุด</CardTitle>
           </CardHeader>
           <CardContent className="h-[420px]">
             {top15Subtopics.length === 0 ? (
@@ -186,16 +193,16 @@ export default function DashboardPage() {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={top15Subtopics} layout="vertical" margin={{ left: 10, right: 20 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                  <CartesianGrid stroke="#e3e6ef" horizontal={false} />
                   <XAxis type="number" allowDecimals={false} />
                   <YAxis
                     type="category"
                     dataKey="subtopic"
-                    width={140}
-                    tick={{ fontSize: 11 }}
+                    width={150}
+                    tick={{ fontSize: 13 }}
                   />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#1e3a5f" radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="count" fill="#4a64c9" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -212,13 +219,13 @@ export default function DashboardPage() {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={yearlyTrend}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="year" tick={{ fontSize: 11 }} />
+                  <CartesianGrid stroke="#e3e6ef" vertical={false} />
+                  <XAxis dataKey="year" tick={{ fontSize: 13 }} />
                   <YAxis allowDecimals={false} />
                   <Tooltip />
                   <Legend />
                   {STRANDS.map((s) => (
-                    <Line key={s} type="monotone" dataKey={s} stroke={STRAND_COLORS[s]} strokeWidth={2} dot={{ r: 2 }} />
+                    <Line key={s} type="monotone" dataKey={s} stroke={STRAND_COLORS[s]} strokeWidth={2.5} dot={{ r: 3 }} />
                   ))}
                 </LineChart>
               </ResponsiveContainer>
@@ -230,33 +237,12 @@ export default function DashboardPage() {
   )
 }
 
-function SummaryCard({
-  icon: Icon,
-  label,
-  value,
-  color,
-}: {
-  icon: React.ElementType
-  label: string
-  value: string
-  color: 'navy' | 'orange'
-}) {
+function HeroStat({ label, value }: { label: string; value: string }) {
   return (
-    <Card>
-      <CardContent className="flex items-center gap-4 pt-4">
-        <div
-          className={`h-11 w-11 rounded-xl flex items-center justify-center shrink-0 ${
-            color === 'navy' ? 'bg-navy-50 text-navy-600' : 'bg-orange-50 text-orange-600'
-          }`}
-        >
-          <Icon className="h-5 w-5" />
-        </div>
-        <div>
-          <p className="text-2xl font-bold text-navy-800 leading-tight">{value}</p>
-          <p className="text-xs text-muted-foreground">{label}</p>
-        </div>
-      </CardContent>
-    </Card>
+    <div className="flex flex-col-reverse">
+      <dt className="text-sm text-white/85">{label}</dt>
+      <dd className="font-display text-4xl font-bold leading-tight tracking-tight tabular-nums md:text-5xl">{value}</dd>
+    </div>
   )
 }
 
