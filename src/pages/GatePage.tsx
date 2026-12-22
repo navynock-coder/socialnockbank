@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Clock, KeyRound, Landmark, Loader2, LogOut, Send, UserRound } from 'lucide-react'
+import { Clock, KeyRound, Loader2, LogOut, Send, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input, Label } from '@/components/ui/input'
 import { ScoreReport } from '@/components/gate/ScoreReport'
@@ -124,29 +124,27 @@ export default function GatePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-navy-800 via-navy-700 to-navy-900 print:bg-white">
-      <header className="no-print flex items-center justify-between px-4 py-3 text-white md:px-8">
+    <div className="min-h-screen bg-background print:bg-white">
+      <header className="no-print flex items-center justify-between border-b border-navy-900/10 bg-white px-4 py-2.5 md:px-8">
         <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold-400">
-            <Landmark className="h-5 w-5 text-navy-900" />
-          </div>
+          <img src="/socialnock-logo.png" alt="" className="h-10 w-10" />
           <div>
-            <p className="text-sm font-bold leading-tight">SOCIALNOCK · ประตูสอบ</p>
-            <p className="text-xs text-gold-300">สังคมศึกษา ครูน็อค</p>
+            <p className="font-display text-base font-bold leading-tight text-navy-900">SOCIALNOCK · ประตูสอบ</p>
+            <p className="text-xs text-muted-foreground">สังคมศึกษา ครูน็อค</p>
           </div>
         </div>
         {login && (
-          <button onClick={logout} className="flex items-center gap-1 text-sm text-navy-100 hover:text-white">
+          <button onClick={logout} className="flex items-center gap-1 py-2 text-sm font-medium text-navy-600 hover:underline">
             <LogOut size={15} /> ออก
           </button>
         )}
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 pb-16 md:px-6">
+      <main className="mx-auto max-w-4xl px-4 pb-16 pt-6 md:px-6">
         {error && <div className="no-print mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 
         {report ? (
-          <div className="rounded-2xl bg-white p-4 md:p-6 print:p-0"><ScoreReport report={report} onBack={backToList} /></div>
+          <div className="card p-4 md:p-6 print:border-0 print:p-0"><ScoreReport report={report} onBack={backToList} /></div>
         ) : exam ? (
           <ExamRunner
             exam={exam}
@@ -159,14 +157,14 @@ export default function GatePage() {
         ) : login ? (
           <PaperList login={login} busy={busy} onStart={start} onReport={viewReport} />
         ) : (
-          <div className="mx-auto mt-8 max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <h1 className="text-center text-lg font-bold text-navy-800">เข้าสู่ห้องสอบ</h1>
-            <div className="mt-4 grid grid-cols-2 gap-1 rounded-lg bg-navy-50 p-1 text-sm">
+          <div className="card mx-auto mt-2 max-w-md p-6 md:mt-10 md:p-8">
+            <h1 className="text-center text-3xl font-bold tracking-tight text-navy-900">เข้าสู่ห้องสอบ</h1>
+            <div className="mt-6 grid grid-cols-2 gap-1 rounded-full bg-[#e6e9f3] p-1 text-xs sm:text-sm">
               {(['access_code', 'student'] as GateKind[]).map((k) => (
                 <button
                   key={k}
                   onClick={() => setKind(k)}
-                  className={cn('flex items-center justify-center gap-1 rounded-md py-2 font-medium', kind === k ? 'bg-navy-600 text-white' : 'text-navy-700')}
+                  className={cn('flex items-center justify-center gap-1 rounded-full py-2 font-medium', kind === k ? 'bg-white font-semibold text-navy-700 shadow-sm' : 'text-navy-800')}
                 >
                   {k === 'access_code' ? <KeyRound size={14} /> : <UserRound size={14} />}
                   {k === 'access_code' ? 'รหัสบัตรเข้าสอบ' : 'รหัสนักเรียนในคอร์ส'}
@@ -219,11 +217,11 @@ function PaperList({
 }) {
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl bg-white/10 p-4 text-white">
-        <p className="text-lg font-semibold">
-          สวัสดี{login.display_name ? ` ${login.display_name}` : ''} 👋
+      <div className="lab-surface rounded-2xl p-6 md:p-8">
+        <p className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+          สวัสดี{login.display_name ? ` ${login.display_name}` : ''}
         </p>
-        <p className="text-sm text-navy-100">
+        <p className="mt-1 text-sm text-white/90">
           {login.participant_type === 'student' ? `นักเรียนในคอร์ส · ${login.student_code}` : `บัตรเข้าสอบ ${login.access_code}`}
           {login.expires_at ? ` · ใช้ได้ถึง ${formatDateTH(login.expires_at)}` : ''}
         </p>
@@ -234,15 +232,15 @@ function PaperList({
         const open = p.attempts.find((a) => !a.submitted_at && new Date(a.deadline_at).getTime() > Date.now())
         const left = p.max_attempts - used
         return (
-          <div key={p.id} className="rounded-xl bg-white p-4 shadow">
+          <div key={p.id} className="card p-5 md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="font-semibold text-navy-900">{p.paper_name}</p>
+                <p className="text-lg font-semibold text-navy-900">{p.paper_name}</p>
                 <p className="flex items-center gap-1 text-xs text-muted-foreground">
                   <Clock size={12} /> {p.duration_minutes} นาที · {p.total_items} ข้อ · ใช้สิทธิ์ไป {used}/{p.max_attempts} ครั้ง
                 </p>
               </div>
-              <Button onClick={() => onStart(p)} disabled={busy || (!open && left <= 0)} className="bg-navy-600">
+              <Button onClick={() => onStart(p)} disabled={busy || (!open && left <= 0)} >
                 {open ? 'ทำต่อ' : left > 0 ? 'เริ่มทำข้อสอบ' : 'ใช้สิทธิ์ครบแล้ว'}
               </Button>
             </div>
@@ -309,12 +307,12 @@ function ExamRunner({ exam, onDone, onError }: { exam: GateStart; onDone: (r: Ga
 
   return (
     <div className="space-y-4">
-      <div className="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 bg-navy-800/95 px-4 py-3 text-white backdrop-blur md:mx-0 md:rounded-xl">
+      <div className="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-navy-900/10 bg-white/90 px-4 py-3 text-navy-900 backdrop-blur-xl md:top-3 md:mx-0 md:rounded-2xl md:border-0 md:px-6 md:shadow-card">
         <div className="min-w-0">
           <p className="truncate font-semibold">{exam.paper_name}</p>
-          <p className="text-xs text-navy-100">ตอบแล้ว {answered}/{exam.items.length} ข้อ</p>
+          <p className="text-xs text-muted-foreground">ตอบแล้ว {answered}/{exam.items.length} ข้อ</p>
         </div>
-        <div className={cn('flex items-center gap-1 rounded-lg px-3 py-1.5 font-mono text-lg font-bold', left < 300 ? 'bg-red-600' : 'bg-gold-400 text-navy-900')}>
+        <div className={cn('flex items-center gap-1 rounded-full px-3 py-1.5 font-mono text-lg font-semibold tabular-nums', left < 300 ? 'bg-red-600 text-white' : 'bg-navy-50 text-navy-700')}>
           <Clock size={16} /> {mm}:{ss}
         </div>
         <Button onClick={() => submit(false)} disabled={submitting} className="bg-gold-500 text-navy-900 hover:bg-gold-400">
@@ -323,10 +321,10 @@ function ExamRunner({ exam, onDone, onError }: { exam: GateStart; onDone: (r: Ga
       </div>
 
       {exam.items.map((q) => (
-        <div key={q.item_id} className="rounded-xl bg-white p-4 shadow-sm">
-          <p className="font-medium text-navy-900">ข้อ {q.no}. {cleanStem(q.stem)}</p>
+        <div key={q.item_id} className="card p-5 md:p-7">
+          <p className="text-base font-semibold leading-relaxed text-navy-900 md:text-lg">ข้อ {q.no}. {cleanStem(q.stem)}</p>
           {q.media_url && <img src={q.media_url} alt="" className="mt-2 max-w-full rounded border md:max-w-[70%]" />}
-          <div className="mt-3 grid gap-2">
+          <div className="mt-4 grid gap-2.5">
             {q.choices.map((c) => {
               const chosen = answers[q.item_id] === c.key
               return (
@@ -334,8 +332,8 @@ function ExamRunner({ exam, onDone, onError }: { exam: GateStart; onDone: (r: Ga
                   key={c.key}
                   onClick={() => setAnswers((a) => ({ ...a, [q.item_id]: c.key }))}
                   className={cn(
-                    'rounded-lg border px-3 py-2 text-left text-sm transition',
-                    chosen ? 'border-gold-400 bg-gold-50 font-medium text-navy-900 ring-1 ring-gold-400' : 'border-border hover:bg-navy-50'
+                    'rounded-xl border px-4 py-3 text-left text-base transition-colors',
+                    chosen ? 'border-navy-500 bg-navy-50 font-medium text-navy-900 ring-1 ring-navy-500' : 'border-border hover:border-navy-300'
                   )}
                 >
                   {ANSWER_TH_LABEL[c.key]}. {c.text}

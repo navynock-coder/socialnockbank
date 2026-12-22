@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import { GradeBadge } from '@/components/GradeBadge'
 import * as React from 'react'
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts'
@@ -69,13 +70,12 @@ export default function SchoolDnaPage() {
 
   return (
     <div className="space-y-4">
-      <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-navy-800">School DNA Card <GradeBadge /></h1>
-          <p className="text-sm text-muted-foreground">วิเคราะห์ลักษณะเฉพาะของข้อสอบแต่ละสนามสอบ</p>
-        </div>
-        <div className="flex gap-2">
-          <NativeSelect className="max-w-xs" value={schoolCode} onChange={(e) => setSchoolCode(e.target.value)}>
+      <PageHeader
+        title={<>School DNA Card <GradeBadge /></>}
+        description="วิเคราะห์ลักษณะเฉพาะของข้อสอบแต่ละสนามสอบ"
+      >
+        <div className="flex max-w-full flex-wrap gap-2">
+          <NativeSelect className="w-full sm:w-64" value={schoolCode} onChange={(e) => setSchoolCode(e.target.value)}>
             <option value="">— เลือกโรงเรียน —</option>
             {schools.map((s) => (
               <option key={s.code} value={s.code}>
@@ -90,14 +90,14 @@ export default function SchoolDnaPage() {
             <Printer className="h-4 w-4" /> พิมพ์ทุกโรงเรียน
           </Button>
         </div>
-      </div>
+      </PageHeader>
 
       {!schoolCode && <p className="text-sm text-muted-foreground">กรุณาเลือกโรงเรียนเพื่อดูการ์ดวิเคราะห์</p>}
 
       {schoolCode && school && (
-        <div className="bg-white rounded-xl border border-border p-6 space-y-6">
+        <div className="card space-y-6 p-5 md:p-8">
           <div className="text-center border-b border-border pb-4">
-            <h2 className="text-xl font-bold text-navy-900">{school.name_th}</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">{school.name_th}</h2>
             <p className="text-sm text-muted-foreground">
               ปีที่มีข้อมูล: {years.join(', ') || '-'} · จำนวนข้อรวม {schoolItems.length} ข้อ
             </p>
@@ -125,11 +125,11 @@ export default function SchoolDnaPage() {
                   <p className="text-sm font-semibold text-navy-800 mb-2">สัดส่วน Bloom (จำ/เข้าใจ/วิเคราะห์)</p>
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={bloomBar}>
-                      <CartesianGrid strokeDasharray="3 3" />
+                      <CartesianGrid stroke="#e3e6ef" vertical={false} />
                       <XAxis dataKey="bloom" />
                       <YAxis allowDecimals={false} />
                       <Tooltip />
-                      <Bar dataKey="count" fill="#1e3a5f" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="count" fill="#4a64c9" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

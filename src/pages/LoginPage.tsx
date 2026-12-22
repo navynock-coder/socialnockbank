@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { GraduationCap, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { Input, Label } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -39,21 +39,19 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-navy-900 via-navy-700 to-navy-600 px-4">
+    <div className="min-h-screen w-full flex items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-8">
-          <div className="h-16 w-16 rounded-2xl bg-orange-500 flex items-center justify-center shadow-lg mb-4">
-            <GraduationCap className="h-9 w-9 text-white" />
-          </div>
-          <h1 className="text-2xl font-bold text-white">SocialBank</h1>
-          <p className="text-orange-300 text-sm mt-1">คลังข้อสอบสังคมศึกษา ครูน็อค</p>
+          <img src="/socialnock-logo.png" alt="SOCIALNOCK" className="mb-5 h-24 w-24" />
+          <h1 className="text-4xl font-bold tracking-tight text-navy-900">SocialBank</h1>
+          <p className="mt-2 text-lg text-muted-foreground">คลังข้อสอบสังคมศึกษา ครูน็อค</p>
         </div>
 
-        <div className="card bg-white p-8 shadow-2xl">
-          <div className="flex gap-1 mb-6 bg-navy-50 rounded-lg p-1">
+        <div className="card p-6 md:p-8">
+          <div className="mb-6 flex gap-1 rounded-full bg-[#e6e9f3] p-1">
             <button
-              className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors ${
-                mode === 'login' ? 'bg-navy-600 text-white' : 'text-navy-600'
+              className={`flex-1 rounded-full py-2 text-sm font-medium transition-colors ${
+                mode === 'login' ? 'bg-white font-semibold text-navy-700 shadow-sm' : 'text-navy-800'
               }`}
               onClick={() => setMode('login')}
               type="button"
@@ -61,8 +59,8 @@ export default function LoginPage() {
               เข้าสู่ระบบ
             </button>
             <button
-              className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors ${
-                mode === 'signup' ? 'bg-navy-600 text-white' : 'text-navy-600'
+              className={`flex-1 rounded-full py-2 text-sm font-medium transition-colors ${
+                mode === 'signup' ? 'bg-white font-semibold text-navy-700 shadow-sm' : 'text-navy-800'
               }`}
               onClick={() => setMode('signup')}
               type="button"
@@ -107,7 +105,7 @@ export default function LoginPage() {
             </Button>
           </form>
         </div>
-        <p className="text-center text-navy-200 text-xs mt-6">
+        <p className="mt-6 text-center text-xs text-muted-foreground">
           ระบบจัดการคลังข้อสอบสำหรับติวเตอร์ · ข้อมูลของคุณถูกปกป้องด้วย Row Level Security
         </p>
       </div>

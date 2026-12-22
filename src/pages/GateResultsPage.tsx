@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import * as React from 'react'
 import { RefreshCw, Users, ShoppingBag, BarChart3, Download } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -99,11 +100,10 @@ export default function GateResultsPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-navy-800">ผลสอบประตูจับเวลา</h1>
-          <p className="text-sm text-muted-foreground">คะแนนแยกกลุ่ม ไม่ปนค่าเฉลี่ยคอร์ส · ความยากรายข้อรวมทุกกลุ่ม</p>
-        </div>
+      <PageHeader
+        title="ผลสอบประตูจับเวลา"
+        description="คะแนนแยกกลุ่ม ไม่ปนค่าเฉลี่ยคอร์ส · ความยากรายข้อรวมทุกกลุ่ม"
+      >
         <div className="flex gap-2">
           <NativeSelect className="w-72" value={paperId} onChange={(e) => setPaperId(e.target.value)}>
             <option value="">— เลือกชุดข้อสอบ —</option>
@@ -111,7 +111,7 @@ export default function GateResultsPage() {
           </NativeSelect>
           <Button variant="outline" onClick={refreshP} title="คำนวณ p-value จากผลสอบจริงกลับเข้าคลัง"><RefreshCw className="h-4 w-4" /> อัปเดตค่า p</Button>
         </div>
-      </div>
+      </PageHeader>
 
       {loading && <LoadingBlock />}
       {paper && !loading && (

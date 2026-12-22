@@ -1,75 +1,157 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap');
 
+/* ดีไซน์ SocialBank: โครงแบบ apple.com (พื้นที่ว่าง หัวเรื่องใหญ่ ปุ่มแคปซูล)
+   ใช้สีและฟอนต์ชุดเดียวกับ SOCIALNOCK LAB (คราม #4a64c9, ทอง #e8ba45, Bai Jamjuree + Sarabun) */
 @theme {
-  --font-sans: 'Noto Sans Thai', 'Sarabun', system-ui, sans-serif;
+  --font-sans: 'Sarabun', system-ui, sans-serif;
+  --font-display: 'Bai Jamjuree', 'Sarabun', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --color-navy-50: #eef3f8;
-  --color-navy-100: #d7e2ee;
-  --color-navy-500: #2d557f;
-  --color-navy-600: #1e3a5f;
-  --color-navy-700: #17304f;
-  --color-navy-800: #11253e;
-  --color-navy-900: #0b192b;
+  /* Sarabun ตัวเล็กกว่าฟอนต์ทั่วไป จึงขยายขนาดเล็กขึ้นให้อ่านสบาย */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.6;
 
-  --color-orange-50: #fff4ec;
-  --color-orange-100: #ffe4cc;
-  --color-orange-500: #f97316;
-  --color-orange-600: #ea640a;
-  --color-orange-700: #c2540a;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
 
-  /* ทอง — ธีม SOCIALNOCK LAB (น้ำเงิน-ทอง) */
-  --color-gold-50: #fdf8e7;
-  --color-gold-100: #faefc4;
-  --color-gold-300: #f2cf63;
-  --color-gold-400: #e8b931;
-  --color-gold-500: #d4a017;
-  --color-gold-600: #b8860b;
-  --color-gold-700: #8f6a09;
+  --shadow-card: 0 1px 2px rgb(28 36 80 / 0.04), 0 8px 24px rgb(28 36 80 / 0.05);
+  --shadow-float: 0 20px 60px rgb(28 36 80 / 0.22);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* คราม — สีหลักของ Lab (800/900 ใช้เป็นสีตัวอักษรหัวเรื่อง) */
+  --color-navy-50: #f0f3fc;
+  --color-navy-100: #dfe6f9;
+  --color-navy-200: #c3cff2;
+  --color-navy-300: #9db0e8;
+  --color-navy-400: #7089da;
+  --color-navy-500: #4a64c9;
+  --color-navy-600: #4059bd;
+  --color-navy-700: #2c3e8e;
+  --color-navy-800: #1f2a5e;
+  --color-navy-900: #161c3d;
+
+  /* ส้ม — เหลือไว้เฉพาะข้อความเตือน */
+  --color-orange-50: #fff6ed;
+  --color-orange-100: #ffe8d1;
+  --color-orange-500: #e8731c;
+  --color-orange-600: #cc5f10;
+  --color-orange-700: #a34a0b;
+
+  /* ทอง — สีเน้นของ Lab */
+  --color-gold-50: #fdf8e8;
+  --color-gold-100: #fbf0cc;
+  --color-gold-300: #f1d483;
+  --color-gold-400: #e8ba45;
+  --color-gold-500: #e8ba45;
+  --color-gold-600: #d9a728;
+  --color-gold-700: #7d5a08;
 }
 
 :root {
-  --background: #f6f7f9;
-  --foreground: #11253e;
+  --background: #f5f6fa;
+  --foreground: #161c3d;
   --card: #ffffff;
-  --card-foreground: #11253e;
-  --border: #e2e6ec;
-  --ring: #1e3a5f;
-  --muted: #f1f3f6;
-  --muted-foreground: #64748b;
-  --radius: 0.75rem;
+  --border: #e3e6ef;
+  --muted: #eef0f6;
+  --muted-foreground: #626a85;
   color-scheme: light;
 }
 
-* {
-  border-color: var(--border);
-}
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 
-html, body, #root {
-  height: 100%;
-}
+  html, body, #root {
+    height: 100%;
+  }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'Noto Sans Thai', 'Sarabun', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, [role='button'], select, summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-navy-500) 45%, transparent);
+    outline-offset: 2px;
+  }
+
+  input[type='checkbox'], input[type='radio'] {
+    accent-color: var(--color-navy-600);
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: var(--color-navy-200);
+  }
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: #c9cee0; border-radius: 8px; }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+@layer components {
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* พื้นครามไล่เฉดแบบแถบหัวของ Lab */
+  .lab-surface {
+    background: linear-gradient(120deg, #2c3e8e 0%, #4a64c9 62%, #7f97e2 100%);
+    color: #fff;
+  }
+}
+
+/* หน้าต่างซ้อนและเมนูมือถือ ค่อย ๆ ปรากฏ */
+@keyframes sb-fade { from { opacity: 0; } }
+@keyframes sb-pop { from { opacity: 0; scale: 0.97; } }
+@keyframes sb-drop { from { opacity: 0; translate: 0 -8px; } }
+.anim-fade { animation: sb-fade 0.2s ease-out; }
+.anim-pop { animation: sb-pop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.anim-drop { animation: sb-drop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ===== Print styles (shared) ===== */
 @media print {
   .no-print { display: none !important; }
   body { background: white !important; }
+  .card { box-shadow: none; border: 1px solid var(--border); }
   @page { margin: 12mm; }
   .page-break { break-after: page; page-break-after: always; }
 }

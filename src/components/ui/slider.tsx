@@ -7,13 +7,13 @@ export function Slider({ className, ...props }: React.ComponentProps<typeof Slid
       className={cn('relative flex items-center select-none touch-none w-full h-5', className)}
       {...props}
     >
-      <SliderPrimitive.Track className="bg-gray-200 relative grow rounded-full h-1.5">
-        <SliderPrimitive.Range className="absolute bg-orange-500 rounded-full h-full" />
+      <SliderPrimitive.Track className="bg-navy-100 relative grow rounded-full h-1.5">
+        <SliderPrimitive.Range className="absolute bg-navy-500 rounded-full h-full" />
       </SliderPrimitive.Track>
       {(props.value ?? props.defaultValue ?? [0]).map((_, i) => (
         <SliderPrimitive.Thumb
           key={i}
-          className="block w-4 h-4 rounded-full bg-white border-2 border-orange-500 shadow focus:outline-none focus:ring-2 focus:ring-orange-300"
+          className="block h-6 w-6 rounded-full bg-white shadow-[0_1px_5px_rgb(22_28_61/0.35)] focus:outline-none focus:ring-4 focus:ring-navy-500/25"
         />
       ))}
     </SliderPrimitive.Root>

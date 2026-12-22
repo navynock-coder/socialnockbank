@@ -6,7 +6,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       ref={ref}
       className={cn(
-        'flex h-10 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-navy-600/40 focus:border-navy-500 placeholder:text-muted-foreground',
+        'flex h-11 w-full rounded-lg border border-[#cdd2e1] bg-white px-3 text-base md:text-sm outline-none focus:border-navy-500 focus:ring-4 focus:ring-navy-500/15 placeholder:text-muted-foreground',
         className
       )}
       {...props}
@@ -20,7 +20,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
     <textarea
       ref={ref}
       className={cn(
-        'flex w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-navy-600/40 focus:border-navy-500 placeholder:text-muted-foreground',
+        'flex w-full rounded-lg border border-[#cdd2e1] bg-white px-3 py-2 text-base md:text-sm outline-none focus:border-navy-500 focus:ring-4 focus:ring-navy-500/15 placeholder:text-muted-foreground',
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
 Textarea.displayName = 'Textarea'
 
 export const Label = ({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) => (
-  <label className={cn('text-sm font-medium text-navy-800 mb-1 block', className)} {...props} />
+  <label className={cn('text-sm font-medium text-navy-800 mb-1.5 block', className)} {...props} />
 )
 
 export const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(
@@ -38,7 +38,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTML
     <select
       ref={ref}
       className={cn(
-        'flex h-10 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-navy-600/40 focus:border-navy-500',
+        'flex h-11 w-full rounded-lg border border-[#cdd2e1] bg-white px-3 text-base md:text-sm outline-none focus:border-navy-500 focus:ring-4 focus:ring-navy-500/15',
         className
       )}
       {...props}

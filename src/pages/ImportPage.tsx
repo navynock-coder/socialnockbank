@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import * as React from 'react'
 import { UploadCloud, Download, CheckCircle2, Loader2 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -128,10 +129,10 @@ export default function ImportPage() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold text-navy-800">นำเข้าข้อมูล</h1>
-        <p className="text-sm text-muted-foreground">วางข้อมูล TSV หรืออัปโหลดไฟล์ .tsv / .csv ตามเทมเพลต (คอลัมน์ grade_level ไม่บังคับ — ถ้าเว้นว่างจะบันทึกเป็นระดับ <b>{GRADE_LEVEL_LABEL[gradeLevel]}</b> ตามที่เลือกในเมนูซ้าย)</p>
-      </div>
+      <PageHeader
+        title="นำเข้าข้อมูล"
+        description={<>วางข้อมูล TSV หรืออัปโหลดไฟล์ .tsv / .csv ตามเทมเพลต (คอลัมน์ grade_level ไม่บังคับ — ถ้าเว้นว่างจะบันทึกเป็นระดับ <b>{GRADE_LEVEL_LABEL[gradeLevel]}</b> ตามที่เลือกในแถบเมนูบน)</>}
+      />
 
       <Card>
         <CardHeader>

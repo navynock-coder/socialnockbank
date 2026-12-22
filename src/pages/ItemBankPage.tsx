@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/layout/PageHeader'
 import { GradeBadge } from '@/components/GradeBadge'
 import * as React from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -106,19 +107,18 @@ export default function ItemBankPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-navy-800">คลังข้อสอบ <GradeBadge /></h1>
-          <p className="text-sm text-muted-foreground">พบ {filtered.length.toLocaleString()} ข้อ จากทั้งหมด {items.length.toLocaleString()} ข้อ</p>
-        </div>
+      <PageHeader
+        title={<>คลังข้อสอบ <GradeBadge /></>}
+        description={<>พบ {filtered.length.toLocaleString()} ข้อ จากทั้งหมด {items.length.toLocaleString()} ข้อ</>}
+      >
         <Button onClick={() => setEditItem('new')}>
           <Plus className="h-4 w-4" /> เพิ่มข้อสอบใหม่
         </Button>
-      </div>
+      </PageHeader>
 
       {/* Filters */}
       <Card>
-        <CardContent className="pt-4 space-y-3">
+        <CardContent className="space-y-3 pt-5 md:pt-6">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
@@ -128,7 +128,7 @@ export default function ItemBankPage() {
               onChange={(e) => setQ(e.target.value)}
             />
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2">
             <NativeSelect value={school} onChange={(e) => setSchool(e.target.value)}>
               <option value="">ทุกโรงเรียน</option>
               {schools.map((s) => (
@@ -199,7 +199,7 @@ export default function ItemBankPage() {
           {(school || year || strand || topic || bloom || difficulty || trapType || status || source || q) && (
             <button
               onClick={clearFilters}
-              className="text-xs text-navy-600 flex items-center gap-1 hover:underline"
+              className="flex items-center gap-1 py-1 text-sm font-medium text-navy-600 hover:underline"
             >
               <X className="h-3 w-3" /> ล้างตัวกรองทั้งหมด
             </button>
@@ -209,20 +209,20 @@ export default function ItemBankPage() {
 
       {/* Table */}
       <Card>
-        <CardContent className="p-0">
+        <CardContent className="overflow-hidden rounded-2xl p-0 md:p-0">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-navy-50 text-navy-800">
+              <thead className="border-b border-border text-xs text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 text-left font-semibold">item_id</th>
-                  <th className="px-3 py-2 text-left font-semibold">โรงเรียน</th>
-                  <th className="px-3 py-2 text-left font-semibold">ปี</th>
-                  <th className="px-3 py-2 text-left font-semibold">สาระ</th>
-                  <th className="px-3 py-2 text-left font-semibold min-w-[240px]">โจทย์</th>
-                  <th className="px-3 py-2 text-left font-semibold">Bloom</th>
-                  <th className="px-3 py-2 text-left font-semibold">ยาก</th>
-                  <th className="px-3 py-2 text-left font-semibold">สถานะ</th>
-                  <th className="px-3 py-2 text-left font-semibold">จัดการ</th>
+                  <th className="whitespace-nowrap px-3 py-3 text-left font-semibold first:pl-5">item_id</th>
+                  <th className="whitespace-nowrap px-3 py-3 text-left font-semibold first:pl-5">โรงเรียน</th>
+                  <th className="whitespace-nowrap px-3 py-3 text-left font-semibold first:pl-5">ปี</th>
+                  <th className="whitespace-nowrap px-3 py-3 text-left font-semibold first:pl-5">สาระ</th>
+                  <th className="whitespace-nowrap px-3 py-3 text-left font-semibold first:pl-5 min-w-[240px]">โจทย์</th>
+                  <th className="whitespace-nowrap px-3 py-3 text-left font-semibold first:pl-5">Bloom</th>
+                  <th className="whitespace-nowrap px-3 py-3 text-left font-semibold first:pl-5">ยาก</th>
+                  <th className="whitespace-nowrap px-3 py-3 text-left font-semibold first:pl-5">สถานะ</th>
+                  <th className="whitespace-nowrap px-3 py-3 text-left font-semibold first:pl-5">จัดการ</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -239,16 +239,16 @@ export default function ItemBankPage() {
                   pageItems.map((it) => (
                     <tr
                       key={it.id}
-                      className="hover:bg-navy-50/50 cursor-pointer"
+                      className="cursor-pointer transition-colors hover:bg-navy-50/60"
                       onClick={() => setDetailItem(it)}
                     >
-                      <td className="px-3 py-2 font-mono text-xs text-navy-600">{it.item_id}</td>
+                      <td className="whitespace-nowrap py-2 pl-5 pr-3 font-mono text-xs text-navy-600">{it.item_id}</td>
                       <td className="px-3 py-2 text-xs">{schoolMap.get(it.school ?? '')?.name_th ?? '-'}</td>
                       <td className="px-3 py-2 text-xs">{it.year}</td>
                       <td className="px-3 py-2 text-xs">
                         <Badge variant="muted">{it.strand}</Badge>
                       </td>
-                      <td className="px-3 py-2 text-xs truncate max-w-[320px]">{it.stem}</td>
+                      <td className="max-w-[420px] truncate px-3 py-2 text-sm text-navy-900">{it.stem}</td>
                       <td className="px-3 py-2 text-xs">{it.bloom}</td>
                       <td className="px-3 py-2 text-xs">{it.difficulty ?? '-'}</td>
                       <td className="px-3 py-2 text-xs">
@@ -256,10 +256,10 @@ export default function ItemBankPage() {
                       </td>
                       <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}>
                         <div className="flex gap-1">
-                          <Button size="icon" variant="ghost" onClick={() => setEditItem(it)}>
+                          <Button size="icon" variant="ghost" aria-label="แก้ไข" onClick={() => setEditItem(it)}>
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button size="icon" variant="ghost" onClick={() => setDeleteItem(it)}>
+                          <Button size="icon" variant="ghost" aria-label="ลบ" onClick={() => setDeleteItem(it)}>
                             <Trash2 className="h-4 w-4 text-red-600" />
                           </Button>
                         </div>

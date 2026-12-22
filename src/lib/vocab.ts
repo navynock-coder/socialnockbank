@@ -78,12 +78,13 @@ export const ANSWER_TH_LABEL: Record<string, string> = {
   E: 'จ',
 }
 
+// สีประจำสาระชุดเดียวกับ SOCIALNOCK LAB (ตรงกับ LAB_STRAND ใน labDoc.ts)
 export const STRAND_COLORS: Record<Strand, string> = {
-  ศาสนา: '#f97316',
-  หน้าที่พลเมือง: '#1e3a5f',
-  เศรษฐศาสตร์: '#16a34a',
-  ประวัติศาสตร์: '#7c3aed',
-  ภูมิศาสตร์: '#0891b2',
+  ศาสนา: '#7a4fb5',
+  หน้าที่พลเมือง: '#1f6fb2',
+  เศรษฐศาสตร์: '#0d7a6e',
+  ประวัติศาสตร์: '#a8611a',
+  ภูมิศาสตร์: '#5a7d1e',
 }
 
 export function isValid<T extends readonly string[]>(list: T, value: string | null | undefined) {
@@ -145,9 +146,9 @@ export function difficultyBand(d: number | null | undefined): DifficultyBand {
   return v <= 2 ? 'ง่าย' : v >= 4 ? 'ยาก' : 'กลาง'
 }
 export const DIFFICULTY_BAND_COLORS: Record<DifficultyBand, string> = {
-  ง่าย: '#16a34a',
-  กลาง: '#eab308',
-  ยาก: '#dc2626',
+  ง่าย: '#3f9d6b',
+  กลาง: '#e8ba45',
+  ยาก: '#cf4a4a',
 }
 
 // การเปิดขายชุดข้อสอบ
